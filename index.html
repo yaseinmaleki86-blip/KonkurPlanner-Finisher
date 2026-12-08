@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1524">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="دموی ساختگی کنکورپلنر فینیشر؛ ثبت مطالعه، آزمون تمرینی و دفتر محلی.">
+<title>کنکورپلنر | فینیشر</title>
+<link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/finisher.css">
+<script type="module" src="./demo-finisher/modules/app.mjs"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">رفتن به محتوا</a>
+<div class="frame">
+  <aside class="rail">
+    <a class="brand" href="#today">
+      <img src="./assets/mark.svg" width="44" height="44" alt="">
+      <span><strong>کنکورپلنر</strong><small>میز مطالعهٔ فینیشر</small></span>
+    </a>
+    <nav aria-label="بخش‌های دمو">
+      <a href="#today" data-view="today"><span class="nav-glyph">◈</span> امروز</a>
+      <a href="#practice" data-view="practice"><span class="nav-glyph">▤</span> آزمون</a>
+      <a href="#journal" data-view="journal"><span class="nav-glyph">▥</span> سوابق</a>
+    </nav>
+    <div class="rail-note"><span class="signal"></span><p>محیط تمرین محلی<br><small>بدون حساب و بدون ارسال داده</small></p></div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="topbar">
+      <p class="date-label" id="local-date"></p>
+      <div class="top-tags"><span class="offline-tag" id="network-status">محلی</span><strong class="demo-tag">دمو · دادهٔ ساختگی</strong></div>
+    </header>
+    <noscript><p class="notice">برای اجرای دموی تعاملی، جاوااسکریپت مرورگر را روشن کنید.</p></noscript>
+    <p id="service-error" class="notice" role="status" hidden></p>
+    <section id="view-today" class="view" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> میز مطالعهٔ آزمایشی</div>
+          <h1 id="hero-title">از برنامهٔ امروز<br>تا کارنامه‌ات.</h1>
+          <p>یک جلسهٔ نمونه ثبت کن، یک آزمون کوتاه بزن و پیشرفت را در دفتر همین مرورگر ببین.</p>
+          <a class="btn primary" href="#practice">شروع آزمون نمونه <span aria-hidden="true">←</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 390 294" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs><radialGradient id="glow"><stop stop-color="#6ef2d0" stop-opacity=".38"/><stop offset="1" stop-color="#1edbbb" stop-opacity="0"/></radialGradient><linearGradient id="orb"><stop stop-color="#a5ffdc"/><stop offset="1" stop-color="#2cbaab"/></linearGradient></defs>
+            <circle cx="196" cy="147" r="135" fill="url(#glow)"/><circle cx="196" cy="147" r="108" stroke="#85ead0" stroke-opacity=".28" stroke-dasharray="2 7"/><circle cx="196" cy="147" r="77" stroke="#85ead0" stroke-opacity=".38"/>
+            <ellipse cx="196" cy="147" rx="138" ry="45" transform="rotate(-25 196 147)" stroke="#69d6c0" stroke-opacity=".65"/><ellipse cx="196" cy="147" rx="136" ry="47" transform="rotate(27 196 147)" stroke="#68a7b5" stroke-opacity=".39"/>
+            <path d="M196 87c3 30 18 45 53 59-35 7-50 22-53 59-8-37-23-52-55-59 32-12 47-27 55-59Z" fill="url(#orb)"/>
+            <circle cx="108" cy="104" r="5" fill="#ffd493"/><circle cx="311" cy="104" r="5.5" fill="#85ead0"/><circle cx="98" cy="210" r="2.5" fill="#b0ffe4"/><circle cx="296" cy="208" r="3" fill="#ffe0ac"/>
+            <path d="M242 65h61M305 65v22M82 223v16h52" stroke="#88bfbd" stroke-opacity=".38"/><path d="M61 135h8m-4-4v8m254 27h12m-6-6v12" stroke="#c1ffec" stroke-opacity=".65"/>
+          </svg>
+          <span class="art-label art-one">هدف <b>۰۱</b></span><span class="art-label art-two">مرور <b>۰۲</b></span>
+        </div>
+      </div>
+      <div class="metrics" aria-label="جمع فعالیت ثبت‌شده در دمو">
+        <article class="metric"><span class="metric-icon">◷</span><span>دقیقهٔ مطالعه</span><strong id="minutes-total">۰</strong><small>ذخیره‌شده در همین مرورگر</small></article>
+        <article class="metric"><span class="metric-icon gold">▤</span><span>دفعات آزمون</span><strong id="attempt-total">۰</strong><small>تلاش‌های ثبت‌شدهٔ نمونه</small></article>
+        <article class="metric"><span class="metric-icon lilac">↗</span><span>آخرین درصد آزمون</span><strong id="latest-score">—</strong><small>با نمرهٔ منفی یک‌سوم</small></article>
+      </div>
+      <div class="panels">
+        <section class="panel weekly" aria-labelledby="week-title">
+          <div class="section-head"><div><p class="eyebrow">نقشهٔ هفته</p><h2 id="week-title">ریتم مطالعه</h2></div><span class="pill">برنامهٔ خیالی</span></div>
+          <p class="subtle">هدف پیشنهادی هر روز، فقط برای نمایش.</p>
+          <ol class="bars" aria-label="هدف زمانی نمونه در روزهای هفته">
+            <li><span style="--points:63%"></span><b>ش</b><small>۴۵</small></li><li><span style="--points:84%"></span><b>ی</b><small>۶۰</small></li><li><span style="--points:42%"></span><b>د</b><small>۳۰</small></li><li><span style="--points:70%"></span><b>س</b><small>۵۰</small></li><li><span style="--points:63%"></span><b>چ</b><small>۴۵</small></li><li><span style="--points:91%"></span><b>پ</b><small>۶۵</small></li><li><span style="--points:35%"></span><b>ج</b><small>۲۵</small></li>
+          </ol>
+        </section>
+        <section class="panel session" aria-labelledby="session-title">
+          <div class="section-head"><div><p class="eyebrow">ثبت در دفتر محلی</p><h2 id="session-title">جلسهٔ نمونه</h2></div><span class="pill">بدون متن آزاد</span></div>
+          <form id="study-form">
+            <label for="subject">درس</label><select id="subject" name="subject"><option value="biology">زیست</option><option value="chemistry">شیمی</option><option value="math">ریاضی</option><option value="physics">فیزیک</option></select>
+            <label for="minutes">زمان</label><select id="minutes" name="minutes"><option value="25">۲۵ دقیقه</option><option value="45">۴۵ دقیقه</option><option value="60">۶۰ دقیقه</option></select>
+            <button class="btn secondary" type="submit">ثبت جلسه <span aria-hidden="true">＋</span></button>
+          </form>
+          <p id="study-status" class="inline-status" role="status"></p>
+        </section>
+      </div>
+    </section>
+    <section id="view-practice" class="view" aria-labelledby="quiz-title" hidden>
+      <div class="page-head"><p class="eyebrow">تمرین تعاملی · ۶ پرسش ساختگی</p><h1 id="quiz-title">آزمون آزمایشی</h1><p>هر سؤال را بررسی کن. «نزده» یعنی عمداً خالی؛ سؤال بررسی‌نشده اجازهٔ ثبت نمره نمی‌دهد.</p></div>
+      <form id="quiz-form">
+        <div class="quiz-tools"><button type="button" id="example" class="btn secondary">پر کردن نمونه</button><button type="button" id="quiz-reset" class="btn quiet">شروع دوباره</button><span id="review-count" class="pill" aria-live="polite">۰ از ۶ بررسی شده</span></div>
+        <div id="questions" class="questions"></div>
+        <div class="quiz-actions"><button class="btn primary" type="submit">محاسبه و ثبت آزمون</button><p id="quiz-message" class="inline-status" role="status"></p></div>
+        <article id="quiz-result" class="result" hidden role="status"></article>
+      </form>
+    </section>
+    <section id="view-journal" class="view" aria-labelledby="journal-title" hidden>
+      <div class="page-head"><p class="eyebrow">فقط همین دستگاه</p><h1 id="journal-title">دفتر سوابق</h1><p>تمرین‌ها مستقل ثبت می‌شوند. با پاک‌کردن دادهٔ این سایت، این سوابق هم از بین می‌روند.</p></div>
+      <div class="panel journal-panel">
+        <div class="section-head"><h2>فعالیت‌های ثبت‌شده</h2><label class="filter-label">نمایش <select id="journal-filter"><option value="all">همه</option><option value="study">مطالعه</option><option value="assessment">آزمون</option></select></label></div>
+        <p id="journal-empty" class="empty">هنوز چیزی ثبت نشده. از بخش امروز یا آزمون شروع کن.</p>
+        <ol id="journal-rows" class="journal-rows"></ol>
+      </div>
+    </section>
+    <footer><b>KonkurPlanner Finisher</b><span>دموی عمومی · بدون داده یا فایل واقعی · نسخهٔ نمونه ۰۱</span></footer>
+  </main>
+</div>
+</body>
+</html>
