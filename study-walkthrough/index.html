@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#15362d">
+<title>کنکورپلنر | گزارش روز نمونه</title>
+<link rel="stylesheet" href="./study.css">
+<script type="module" src="./study.mjs"></script>
+</head>
+<body>
+<main>
+<header>
+<nav aria-label="مسیرهای دمو"><a href="../">میز مطالعه</a><a href="../exam-walkthrough/">مسیر آزمون و کارنامه</a></nav>
+<p class="tag">کنکورپلنر · دادهٔ ساختگی</p>
+<h1>یک روز مطالعه، از برنامه تا گزارش</h1>
+<p>جلسه‌های نمونه را علامت بزن تا ببینی چطور گزارش، زمان خالص مطالعه را جدا از مرور شبانه حساب می‌کند.</p>
+</header>
+<section aria-labelledby="sample-title">
+<h2 id="sample-title">جلسه‌های روز نمونه</h2>
+<p>هدف آزمایشی: ۹۰ دقیقه مطالعهٔ خالص.</p>
+<fieldset disabled id="sessions"><legend>انتخاب جلسه‌های انجام‌شده</legend>
+<label><input type="checkbox" id="biology"> زیست‌شناسی <span>۵۰ دقیقه مطالعه</span></label>
+<label><input type="checkbox" id="chemistry"> شیمی <span>۴۰ دقیقه مطالعه</span></label>
+<label><input type="checkbox" id="review"> مرور لایتنر <span>۳۰ دقیقه جداگانه</span></label>
+</fieldset>
+<p><button type="button" id="reset" disabled>پاک کردن انتخاب‌ها</button></p>
+<noscript><p>برای محاسبهٔ گزارش نمونه، جاوااسکریپت را روشن کن.</p></noscript>
+</section>
+<section aria-labelledby="report-title">
+<h2 id="report-title">گزارش نمونه</h2>
+<div role="status" aria-atomic="true" id="report">هنوز هیچ جلسه‌ای در این تمرین انتخاب نشده.</div>
+<progress id="progress" max="90" value="0" aria-label="پیشرفت نسبت به هدف مطالعهٔ خالص">۰ از ۹۰</progress>
+<p>انتخاب‌ها با بازخوانی صفحه پاک می‌شوند؛ چیزی وارد حساب یا برنامهٔ واقعی نمی‌شود.</p>
+</section>
+</main>
+</body>
+</html>
